@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة نوعية للتعلم | التصوير الرقمي</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Cairo", "Tahoma", sans-serif;
+    }
+
+    body {
+      background: #f7f8fc;
+      color: #1f2937;
+      line-height: 1.8;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1150px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #2563eb;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #2563eb;
+    }
+
+    section.page {
+      display: none;
+      min-height: calc(100vh - 76px);
+      padding: 70px 0;
+    }
+
+    section.page.active {
+      display: block;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 48px;
+      line-height: 1.3;
+      color: #111827;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 19px;
+      color: #4b5563;
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #eef2ff;
+      color: #2563eb;
+    }
+
+    .btn-secondary:hover {
+      background: #dbeafe;
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
+      border-radius: 32px;
+      min-height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 25px 60px rgba(37, 99, 235, 0.22);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-card {
+      width: 78%;
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+    }
+
+    .camera-icon {
+      width: 120px;
+      height: 90px;
+      margin: 0 auto 20px;
+      background: #111827;
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .camera-icon::before {
+      content: "";
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      border: 8px solid #60a5fa;
+      border-radius: 50%;
+      top: 19px;
+      left: 34px;
+      background: #1f2937;
+    }
+
+    .camera-icon::after {
+      content: "";
+      position: absolute;
+      width: 36px;
+      height: 16px;
+      background: #111827;
+      border-radius: 8px 8px 0 0;
+      top: -13px;
+      right: 18px;
+    }
+
+    .hero-card h3 {
+      font-size: 23px;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .hero-card p {
+      color: #6b7280;
+      font-size: 15px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #6b7280;
+      font-size: 18px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+      border: 1px solid #eef2f7;
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.1);
+    }
+
+    .card-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: #eef2ff;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      color: #111827;
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #6b7280;
+      font-size: 16px;
+    }
+
+    .lesson-layout {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 28px;
+      padding: 45px;
+      box-shadow: 0 14px 45px rgba(15, 23, 42, 0.07);
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #2563eb;
+      font-weight: 700;
+      margin-bottom: 25px;
+      cursor: pointer;
+    }
+
+    .lesson-label {
+      color: #2563eb;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .lesson-layout h1 {
+      font-size: 38px;
+      color: #111827;
+      margin-bottom: 20px;
+    }
+
+    .lesson-layout h2 {
+      margin-top: 35px;
+      margin-bottom: 12px;
+      color: #111827;
+      font-size: 25px;
+    }
+
+    .lesson-layout p {
+      color: #4b5563;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .quote {
+      background: #f1f5ff;
+      border-right: 5px solid #2563eb;
+      padding: 22px;
+      border-radius: 16px;
+      margin: 25px 0;
+      font-size: 18px;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    .lesson-list {
+      margin: 15px 0;
+      padding-right: 20px;
+      color: #4b5563;
+      font-size: 17px;
+    }
+
+    .lesson-list li {
+      margin-bottom: 10px;
+    }
+
+    .next-btn {
+      margin-top: 25px;
+      display: inline-block;
+    }
+
+    .test-box {
+      max-width: 760px;
+      margin: auto;
+      background: white;
+      border-radius: 28px;
+      padding: 42px;
+      box-shadow: 0 14px 45px rgba(15, 23, 42, 0.07);
+    }
+
+    .question-count {
+      color: #2563eb;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .test-box h2 {
+      color: #111827;
+      font-size: 27px;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: grid;
+      gap: 14px;
+    }
+
+    .option {
+      padding: 18px;
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 600;
+      color: #374151;
+      transition: 0.2s;
+    }
+
+    .option:hover {
+      border-color: #2563eb;
+      background: #f8fbff;
+    }
+
+    .option.correct {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #166534;
+    }
+
+    .option.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .result {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #f8fafc;
+      display: none;
+      font-weight: 700;
+    }
+
+    .about-box {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 28px;
+      padding: 45px;
+      box-shadow: 0 14px 45px rgba(15, 23, 42, 0.07);
+    }
+
+    .about-box h1 {
+      font-size: 38px;
+      margin-bottom: 18px;
+      color: #111827;
+    }
+
+    .about-box p {
+      color: #4b5563;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .about-box h3 {
+      color: #111827;
+      margin-top: 30px;
+      margin-bottom: 12px;
+      font-size: 23px;
+    }
+
+    .about-list {
+      padding-right: 22px;
+      color: #4b5563;
+      font-size: 17px;
+    }
+
+    .about-list li {
+      margin-bottom: 10px;
+    }
+
+    .team {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .team-card {
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .team-card span {
+      display: block;
+      color: #6b7280;
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .team-card strong {
+      color: #111827;
+      font-size: 18px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 0;
+      color: #6b7280;
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .team {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        gap: 12px;
+        font-size: 14px;
+      }
+
+      .hero-content h1 {
+        font-size: 36px;
+      }
+
+      .lesson-layout,
+      .test-box,
+      .about-box {
+        padding: 28px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .navbar {
+        height: auto;
+        padding: 18px 0;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      section.page {
+        padding: 45px 0;
+      }
+
+      .hero-content h1 {
+        font-size: 31px;
+      }
+
+      .section-title h2,
+      .lesson-layout h1,
+      .about-box h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo">منصة نوعية للتعلم</div>
+
+      <nav>
+        <a class="nav-link active" data-page="home">الصفحة الرئيسية</a>
+        <a class="nav-link" data-page="lessons">الدروس</a>
+        <a class="nav-link" data-page="test">الاختبار النهائي</a>
+        <a class="nav-link" data-page="about">حول المنصة</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home -->
+  <section id="home" class="page active">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>تعلّم التصوير الرقمي بأسلوب بسيط</h1>
+          <p>
+            في هذا الدرس من وحدة الوسائط المتعددة، سيتعرف طالب الصف الثاني الثانوي
+            على مفهوم التصوير الرقمي، مميزاته، استخداماته، وأهم العناصر التي تساعد
+            على إنتاج صورة رقمية واضحة ومناسبة.
+          </p>
+
+          <div class="buttons">
+            <button class="btn btn-primary" onclick="showPage('lessons')">ابدأ التعلم الآن</button>
+            <button class="btn btn-secondary" onclick="showPage('test')">الاختبار النهائي</button>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="hero-card">
+            <div class="camera-icon"></div>
+            <h3>التصوير الرقمي</h3>
+            <p>الصف الثاني الثانوي - كمبيوتر وتكنولوجيا المعلومات</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">📷</div>
+          <h3>مفهوم التصوير الرقمي</h3>
+          <p>
+            التعرف على معنى التصوير الرقمي وكيف يتم التقاط الصور وتخزينها
+            باستخدام الأجهزة الرقمية.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚙️</div>
+          <h3>خصائص الصورة الرقمية</h3>
+          <p>
+            فهم عناصر مهمة مثل الدقة، حجم الصورة، جودة الصورة، والبكسل وتأثيرها
+            على وضوح الصورة.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎨</div>
+          <h3>استخدامات الصور الرقمية</h3>
+          <p>
+            التعرف على استخدامات التصوير الرقمي في التعليم، التصميم، الإنترنت،
+            والعروض التقديمية.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lessons -->
+  <section id="lessons" class="page">
+    <div class="container">
+      <div class="lesson-layout">
+        <span class="back-link" onclick="showPage('home')">→ العودة للمنهج</span>
+
+        <div class="lesson-label">الوحدة: الوسائط المتعددة</div>
+        <h1>الدرس: التصوير الرقمي</h1>
+
+        <p>
+          التصوير الرقمي هو عملية التقاط الصور باستخدام أجهزة رقمية مثل الكاميرا
+          الرقمية أو الهاتف المحمول، ثم تخزين هذه الصور على هيئة ملفات يمكن عرضها
+          أو تعديلها أو مشاركتها بسهولة.
+        </p>
+
+        <h2>هدف الدرس</h2>
+        <p>
+          أن يتعرف الطالب على مفهوم التصوير الرقمي، ويفهم مميزات الصورة الرقمية،
+          ويستطيع التمييز بين بعض خصائصها الأساسية مثل الدقة والحجم والجودة.
+        </p>
+
+        <h2>ما هو التصوير الرقمي؟</h2>
+        <p>
+          التصوير الرقمي هو أسلوب حديث لالتقاط الصور دون الحاجة إلى أفلام تصوير
+          تقليدية. حيث يتم تحويل المشهد إلى بيانات رقمية تحفظ داخل ذاكرة الجهاز
+          ويمكن التعامل معها من خلال الكمبيوتر.
+        </p>
+
+        <div class="quote">
+          "الصورة الرقمية ليست مجرد صورة، بل ملف يحتوي على بيانات يمكن حفظها وتعديلها ومشاركتها."
+        </div>
+
+        <h2>مميزات التصوير الرقمي</h2>
+        <ul class="lesson-list">
+          <li>سهولة التقاط الصور وحفظها.</li>
+          <li>إمكانية مشاهدة الصورة فور التقاطها.</li>
+          <li>سهولة تعديل الصورة باستخدام برامج الكمبيوتر.</li>
+          <li>إمكانية مشاركة الصور عبر الإنترنت ووسائل التواصل.</li>
+          <li>توفير الوقت والتكلفة مقارنة بالتصوير التقليدي.</li>
+        </ul>
+
+        <h2>خصائص الصورة الرقمية</h2>
+        <ul class="lesson-list">
+          <li><strong>البكسل:</strong> أصغر عنصر في الصورة الرقمية.</li>
+          <li><strong>الدقة:</strong> عدد البكسلات الموجودة في الصورة، وكلما زادت الدقة زاد وضوح الصورة.</li>
+          <li><strong>حجم الملف:</strong> المساحة التي تشغلها الصورة على جهاز التخزين.</li>
+          <li><strong>جودة الصورة:</strong> مدى وضوح التفاصيل والألوان داخل الصورة.</li>
+        </ul>
+
+        <h2>استخدامات التصوير الرقمي</h2>
+        <p>
+          يستخدم التصوير الرقمي في مجالات كثيرة مثل التعليم، الصحافة، التصميم،
+          التسويق، مواقع الإنترنت، إعداد العروض التقديمية، وتوثيق الأحداث اليومية.
+        </p>
+
+        <button class="btn btn-primary next-btn" onclick="showPage('test')">اذهب إلى الاختبار النهائي ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Test -->
+  <section id="test" class="page">
+    <div class="container">
+      <div class="test-box">
+        <div class="question-count" id="questionCount">السؤال 1 من 10</div>
+        <h2 id="questionText">ما المقصود بالتصوير الرقمي؟</h2>
+
+        <div class="options" id="optionsBox"></div>
+
+        <div class="result" id="resultBox"></div>
+
+        <button class="btn btn-primary next-btn" id="nextQuestionBtn" onclick="nextQuestion()" style="display:none;">
+          السؤال التالي
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="page">
+    <div class="container">
+      <div class="about-box">
+        <h1>حول منصة نوعية</h1>
+
+        <p>
+          "نوعية" هي منصة تعليمية تهدف إلى تبسيط دروس مادة كمبيوتر وتكنولوجيا
+          المعلومات لطلاب الصف الثاني الثانوي، من خلال محتوى واضح ومنظم يساعد
+          الطالب على الفهم والمراجعة.
+        </p>
+
+        <h3>رؤيتنا</h3>
+        <p>
+          تقديم تجربة تعليمية سهلة ومباشرة تساعد الطالب على فهم مفاهيم الوسائط
+          المتعددة، وربطها بالاستخدامات العملية في الحياة اليومية.
+        </p>
+
+        <h3>أهداف المنهج</h3>
+        <ul class="about-list">
+          <li>فهم مفهوم الوسائط المتعددة وأهميتها.</li>
+          <li>التعرف على التصوير الرقمي وخصائص الصورة الرقمية.</li>
+          <li>تمييز عناصر جودة الصورة مثل الدقة والبكسل وحجم الملف.</li>
+          <li>استخدام المعرفة الرقمية بشكل عملي في التعليم والتواصل.</li>
+        </ul>
+
+        <h3>بيانات الدرس</h3>
+        <div class="team">
+          <div class="team-card">
+            <span>الوحدة</span>
+            <strong>الوسائط المتعددة</strong>
+          </div>
+
+          <div class="team-card">
+            <span>الدرس</span>
+            <strong>التصوير الرقمي</strong>
+          </div>
+
+          <div class="team-card">
+            <span>الصف الدراسي</span>
+            <strong>الصف الثاني الثانوي</strong>
+          </div>
+
+          <div class="team-card">
+            <span>المادة</span>
+            <strong>كمبيوتر وتكنولوجيا المعلومات</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 منصة نوعية - جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    const navLinks = document.querySelectorAll(".nav-link");
+    const pages = document.querySelectorAll(".page");
+
+    function showPage(pageId) {
+      pages.forEach(page => {
+        page.classList.remove("active");
+      });
+
+      document.getElementById(pageId).classList.add("active");
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.dataset.page === pageId) {
+          link.classList.add("active");
+        }
+      });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        showPage(link.dataset.page);
+      });
+    });
+
+    const questions = [
+      {
+        question: "ما المقصود بالتصوير الرقمي؟",
+        options: [
+          "التقاط الصور باستخدام أجهزة رقمية وتخزينها كملفات",
+          "رسم الصور يدويًا على الورق",
+          "طباعة الصور فقط دون حفظها"
+        ],
+        answer: 0
+      },
+      {
+        question: "ما هو البكسل في الصورة الرقمية؟",
+        options: [
+          "برنامج لتعديل الصور",
+          "أصغر عنصر مكوّن للصورة الرقمية",
+          "نوع من أنواع الكاميرات"
+        ],
+        answer: 1
+      },
+      {
+        question: "ماذا يحدث عند زيادة دقة الصورة؟",
+        options: [
+          "تقل جودة الصورة دائمًا",
+          "تزيد تفاصيل الصورة ووضوحها",
+          "تختفي ألوان الصورة"
+        ],
+        answer: 1
+      },
+      {
+        question: "أي من التالي يعتبر من مميزات التصوير الرقمي؟",
+        options: [
+          "عدم إمكانية مشاهدة الصورة",
+          "صعوبة نقل الصورة",
+          "إمكانية تعديل ومشاركة الصورة بسهولة"
+        ],
+        answer: 2
+      },
+      {
+        question: "ما المقصود بحجم ملف الصورة؟",
+        options: [
+          "المساحة التي تشغلها الصورة على جهاز التخزين",
+          "لون خلفية الصورة",
+          "اسم الكاميرا المستخدمة"
+        ],
+        answer: 0
+      },
+      {
+        question: "أي جهاز يمكن استخدامه في التصوير الرقمي؟",
+        options: [
+          "الهاتف المحمول",
+          "المسطرة",
+          "الطباشير"
+        ],
+        answer: 0
+      },
+      {
+        question: "من استخدامات التصوير الرقمي:",
+        options: [
+          "التعليم والعروض التقديمية",
+          "إلغاء الملفات من الكمبيوتر",
+          "منع مشاركة الصور"
+        ],
+        answer: 0
+      },
+      {
+        question: "كلما زاد عدد البكسلات في الصورة غالبًا:",
+        options: [
+          "زادت دقة الصورة",
+          "اختفت الصورة",
+          "أصبحت الصورة بلا ألوان"
+        ],
+        answer: 0
+      },
+      {
+        question: "ما الفرق الأساسي بين التصوير الرقمي والتقليدي؟",
+        options: [
+          "التصوير الرقمي يعتمد على حفظ الصورة كبيانات رقمية",
+          "التصوير الرقمي لا يستخدم كاميرا",
+          "التصوير التقليدي أسرع دائمًا من الرقمي"
+        ],
+        answer: 0
+      },
+      {
+        question: "لماذا نستخدم برامج تعديل الصور؟",
+        options: [
+          "لتحسين الصورة وتغيير بعض خصائصها",
+          "لإتلاف الصورة",
+          "لمنع فتح الصورة"
+        ],
+        answer: 0
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionCount = document.getElementById("questionCount");
+    const questionText = document.getElementById("questionText");
+    const optionsBox = document.getElementById("optionsBox");
+    const resultBox = document.getElementById("resultBox");
+    const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+
+    function loadQuestion() {
+      answered = false;
+      resultBox.style.display = "none";
+      nextQuestionBtn.style.display = "none";
+
+      const q = questions[currentQuestion];
+
+      questionCount.textContent = `السؤال ${currentQuestion + 1} من ${questions.length}`;
+      questionText.textContent = q.question;
+
+      optionsBox.innerHTML = "";
+
+      q.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.textContent = option;
+        button.onclick = () => checkAnswer(index, button);
+        optionsBox.appendChild(button);
+      });
+    }
+
+    function checkAnswer(selectedIndex, selectedButton) {
+      if (answered) return;
+
+      answered = true;
+
+      const q = questions[currentQuestion];
+      const optionButtons = document.querySelectorAll(".option");
+
+      optionButtons.forEach((btn, index) => {
+        if (index === q.answer) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (selectedIndex === q.answer) {
+        score++;
+        resultBox.textContent = "إجابة صحيحة ✅";
+        resultBox.style.color = "#166534";
+      } else {
+        selectedButton.classList.add("wrong");
+        resultBox.textContent = "إجابة غير صحيحة ❌";
+        resultBox.style.color = "#991b1b";
+      }
+
+      resultBox.style.display = "block";
+      nextQuestionBtn.style.display = "inline-block";
+
+      if (currentQuestion === questions.length - 1) {
+        nextQuestionBtn.textContent = "عرض النتيجة";
+      }
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        showFinalResult();
+      }
+    }
+
+    function showFinalResult() {
+      questionCount.textContent = "انتهى الاختبار";
+      questionText.textContent = `نتيجتك: ${score} من ${questions.length}`;
+
+      optionsBox.innerHTML = "";
+
+      resultBox.style.display = "block";
+
+      if (score >= 8) {
+        resultBox.textContent = "ممتاز جدًا! أنت فاهم الدرس كويس 👏";
+        resultBox.style.color = "#166534";
+      } else if (score >= 5) {
+        resultBox.textContent = "جيد، لكن محتاج تراجع بعض النقاط مرة أخرى.";
+        resultBox.style.color = "#92400e";
+      } else {
+        resultBox.textContent = "حاول تراجع الدرس مرة ثانية ثم أعد الاختبار.";
+        resultBox.style.color = "#991b1b";
+      }
+
+      nextQuestionBtn.style.display = "inline-block";
+      nextQuestionBtn.textContent = "إعادة الاختبار";
+      nextQuestionBtn.onclick = restartTest;
+    }
+
+    function restartTest() {
+      currentQuestion = 0;
+      score = 0;
+      nextQuestionBtn.onclick = nextQuestion;
+      nextQuestionBtn.textContent = "السؤال التالي";
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
